@@ -52,7 +52,7 @@ export const siteConfig = {
     web3formsKey: import.meta.env.VITE_WEB3FORMS_KEY || '',
   },
 
-  // Verified social profile(s) + upload-ready slots (no fake URLs!)
+  // Verified active social profile (Instagram only)
   socials: [
     {
       id: 'instagram',
@@ -60,51 +60,18 @@ export const siteConfig = {
       handle: '@djkeinofficial',
       url: 'https://www.instagram.com/djkeinofficial/',
       status: 'active',
-      description: 'Live reels, booth cuts & event availability updates.',
-    },
-    {
-      id: 'youtube',
-      label: 'YouTube',
-      handle: 'Channel Launching Soon',
-      url: null,
-      status: 'coming_soon',
-      description: 'Official live performance videos and remix visuals launching soon.',
-    },
-    {
-      id: 'facebook',
-      label: 'Facebook',
-      handle: 'Page Launching Soon',
-      url: null,
-      status: 'coming_soon',
-      description: 'Event announcements and updates — follow Instagram in the meantime.',
-    },
-    {
-      id: 'soundcloud',
-      label: 'SoundCloud',
-      handle: 'Profile Launching Soon',
-      url: null,
-      status: 'coming_soon',
-      description: 'Curated club mixes and exclusive mashup streams coming shortly.',
-    },
-    {
-      id: 'mixcloud',
-      label: 'Mixcloud',
-      handle: 'Profile Launching Soon',
-      url: null,
-      status: 'coming_soon',
-      description: 'Full-length wedding, Sangeeth, and private party live sets coming soon.',
+      description: 'Follow live reels, remix cuts, booth clips & upcoming event availability.',
     },
   ] as SocialLinkItem[],
 
   navItems: [
-    { index: '01', label: 'About', href: '#about', preview: '/assets/artist/dj-kein-traktor-controller-portrait-md.jpg' },
+    { index: '01', label: 'About', href: '#about', preview: '/assets/hero/dj-kein-live-neon-booth-md.jpg' },
     { index: '02', label: 'Sound', href: '#genres', preview: '/assets/artist/dj-kein-studio-headphones-front-md.jpg' },
-    { index: '03', label: 'Portfolio', href: '#portfolio', preview: '/assets/hero/dj-kein-live-neon-booth-md.jpg' },
-    { index: '04', label: 'Mixes', href: '#mixes', preview: '/assets/events/dj-kein-controller-outdoor-action-md.jpg' },
-    { index: '05', label: 'Services', href: '#services', preview: '/assets/artist/dj-kein-headphones-forward-md.jpg' },
-    { index: '06', label: 'Experience', href: '#experience', preview: '/assets/artist/dj-kein-portrait-shades-adjust-md.jpg' },
-    { index: '07', label: 'Book', href: '#booking', preview: '/assets/artist/dj-kein-portrait-profile-md.jpg' },
-    { index: '08', label: 'Social', href: '#social', preview: '/assets/artist/dj-kein-headphones-prep-md.jpg' },
+    { index: '03', label: 'Mixes', href: '#mixes', preview: '/assets/events/dj-kein-controller-outdoor-action-md.jpg' },
+    { index: '04', label: 'Services', href: '#services', preview: '/assets/artist/dj-kein-headphones-forward-md.jpg' },
+    { index: '05', label: 'Experience', href: '#experience', preview: '/assets/artist/dj-kein-portrait-shades-adjust-md.jpg' },
+    { index: '06', label: 'Book', href: '#booking', preview: '/assets/artist/dj-kein-portrait-profile-md.jpg' },
+    { index: '07', label: 'Social', href: '#social', preview: '/assets/artist/dj-kein-headphones-prep-md.jpg' },
   ],
 };
 

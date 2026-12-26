@@ -58,7 +58,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onBook }) => {
 
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left editorial portrait using real upright Traktor controller photo */}
+          {/* Left editorial frame showcasing DJ KEIN's Pioneer DJ CDJ deck photo */}
           <div className="lg:col-span-5 relative">
             <motion.div
               initial={{ opacity: 0, clipPath: 'inset(8% 0 0 0)' }}
@@ -67,19 +67,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onBook }) => {
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
               className="relative overflow-hidden border border-white/15 bg-charcoal"
             >
-              <div ref={imageWrapRef} className="aspect-[3/4] w-full overflow-hidden">
+              <div ref={imageWrapRef} className="aspect-square w-full overflow-hidden">
                 <img
-                  src="/assets/artist/dj-kein-traktor-controller-portrait.jpg"
-                  srcSet="/assets/artist/dj-kein-traktor-controller-portrait-md.jpg 598w, /assets/artist/dj-kein-traktor-controller-portrait.jpg 1063w"
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  alt="DJ KEIN working on a Traktor Kontrol S2 DJ controller with studio headphones"
+                  src="/assets/hero/dj-kein-live-neon-booth.jpg"
+                  srcSet="/assets/hero/dj-kein-live-neon-booth-md.jpg 1080w, /assets/hero/dj-kein-live-neon-booth.jpg 1846w"
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  alt="DJ KEIN performing on Pioneer DJ CDJ decks beneath a glowing red neon sign"
                   loading="lazy"
-                  className="h-full w-full object-cover object-[50%_18%] grade-crimson-noir transition-transform duration-700 hover:scale-[1.03]"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                 />
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/15 to-crimson/10" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/10 to-transparent" />
               <span className="absolute left-4 top-4 border border-white/25 bg-obsidian/75 px-2.5 py-1 font-heading text-[10px] uppercase tracking-[0.2em] text-white/90">
-                Traktor S2
+                Pioneer DJ · CDJ
               </span>
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
                 <div>
@@ -90,26 +90,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onBook }) => {
                     DJ KEIN · ON THE DECKS
                   </p>
                 </div>
-              </div>
-            </motion.div>
-
-            {/* Offset secondary studio prep inset — cleanly stacked below on mobile/tablet, offset only on desktop */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
-              transition={{ duration: 0.6, delay: 0.16 }}
-              className="mt-5 lg:mt-0 lg:absolute lg:-bottom-10 lg:-right-8 w-full max-w-[260px] lg:w-48 overflow-hidden border border-white/20 bg-obsidian shadow-2xl"
-            >
-              <img
-                src="/assets/artist/dj-kein-headphones-prep-md.jpg"
-                alt="DJ KEIN preparing studio monitoring headphones before a set"
-                loading="lazy"
-                className="aspect-[16/10] w-full object-cover object-[50%_18%] grade-obsidian"
-              />
-              <div className="flex items-center justify-between px-3 py-2 text-[9px] font-heading uppercase tracking-[0.2em] text-white/70">
-                <span>Cue Check</span>
-                <span className="text-crimson">● Ready</span>
               </div>
             </motion.div>
           </div>

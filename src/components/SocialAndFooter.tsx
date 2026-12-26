@@ -1,15 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import {
-  ArrowUpRight,
-  Disc3,
-  Globe,
-  Instagram,
-  MapPin,
-  Radio,
-  Share2,
-  Youtube,
-} from 'lucide-react';
+import { ArrowUpRight, Instagram, MapPin } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import { MagneticButton } from './MagneticButton';
 
@@ -17,41 +8,25 @@ interface SocialAndFooterProps {
   onBook: () => void;
 }
 
-const iconFor = (id: string) => {
-  switch (id) {
-    case 'instagram':
-      return <Instagram className="h-5 w-5" />;
-    case 'youtube':
-      return <Youtube className="h-5 w-5" />;
-    case 'facebook':
-      return <Share2 className="h-5 w-5" />;
-    case 'soundcloud':
-      return <Radio className="h-5 w-5" />;
-    case 'mixcloud':
-      return <Disc3 className="h-5 w-5" />;
-    default:
-      return <Globe className="h-5 w-5" />;
-  }
-};
-
-export const SocialAndFooter: React.FC<SocialAndFooterProps> = ({
-  onBook,
-}) => {
+export const SocialAndFooter: React.FC<SocialAndFooterProps> = ({ onBook }) => {
   const year = new Date().getFullYear();
+  const instagram = siteConfig.socials[0];
 
   return (
     <>
-      {/* SECTION 09 — SOCIAL MEDIA */}
+      {/* SECTION 07 — SOCIAL CHANNELS (Instagram Only) */}
       <section
         id="social"
         className="relative overflow-hidden bg-charcoal py-24 sm:py-32 border-t border-white/10"
       >
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="kein-matrix-dark pointer-events-none absolute right-0 bottom-0 h-56 w-56 opacity-20" aria-hidden="true" />
+
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-white/15">
             <div>
               <p className="flex items-center gap-3 font-heading text-xs font-semibold uppercase tracking-[0.26em] text-crimson">
                 <span className="h-[1px] w-8 bg-crimson" aria-hidden="true" />
-                08 — Social Channels
+                07 — Social Channels
               </p>
               <h2 className="mt-4 font-display text-6xl sm:text-7xl lg:text-[6rem] leading-[0.88] tracking-[0.02em] text-white">
                 FOLLOW
@@ -59,85 +34,49 @@ export const SocialAndFooter: React.FC<SocialAndFooterProps> = ({
               </h2>
             </div>
 
-            <a
-              href={siteConfig.contact.instagramUrl}
+            <p className="max-w-md text-sm sm:text-base leading-relaxed text-white/65 lg:text-right">
+              Connect with DJ KEIN directly on Instagram for live event clips, remix drops, and instant date availability.
+            </p>
+          </div>
+
+          {instagram && instagram.url && (
+            <motion.a
+              href={instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-[0.22em] text-white hover:text-crimson transition-colors"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.45 }}
+              className="group mt-10 flex flex-col md:flex-row md:items-center justify-between gap-8 border border-crimson/60 bg-obsidian p-8 sm:p-12 transition-colors duration-300 hover:bg-graphite"
             >
-              Official Instagram {siteConfig.contact.instagramHandle}
-              <ArrowUpRight className="h-4 w-4 text-crimson" />
-            </a>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {siteConfig.socials.map((social, idx) => {
-              const isActive = social.status === 'active' && Boolean(social.url);
-              const content = (
-                <div className="flex h-full flex-col justify-between gap-8">
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`flex h-11 w-11 items-center justify-center border transition-colors ${
-                        isActive
-                          ? 'border-crimson bg-crimson text-white'
-                          : 'border-white/15 bg-obsidian text-white/45'
-                      }`}
-                    >
-                      {iconFor(social.id)}
-                    </span>
-                    {isActive ? (
-                      <ArrowUpRight className="h-4 w-4 text-crimson transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    ) : (
-                      <span className="font-heading text-[9px] uppercase tracking-[0.2em] text-white/40">
-                        Link Soon
-                      </span>
-                    )}
-                  </div>
-
-                  <div>
-                    <h3 className={`font-display text-3xl tracking-[0.03em] ${isActive ? 'text-white' : 'text-white/60'}`}>
-                      {social.label}
-                    </h3>
-                    <p className={`mt-1 font-heading text-[11px] uppercase tracking-[0.16em] ${isActive ? 'text-crimson' : 'text-white/40'}`}>
-                      {social.handle}
-                    </p>
-                    <p className="mt-2 text-xs leading-relaxed text-white/50">
-                      {social.description}
-                    </p>
-                  </div>
+              <div className="flex items-start sm:items-center gap-6">
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center border border-crimson bg-crimson text-white transition-transform duration-300 group-hover:scale-105">
+                  <Instagram className="h-7 w-7" />
+                </span>
+                <div>
+                  <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.24em] text-crimson">
+                    Official Social Channel
+                  </p>
+                  <h3 className="mt-1 font-display text-4xl sm:text-6xl leading-[0.92] tracking-[0.03em] text-white">
+                    {instagram.label} · {instagram.handle}
+                  </h3>
+                  <p className="mt-2.5 max-w-xl text-sm text-white/65">
+                    {instagram.description}
+                  </p>
                 </div>
-              );
+              </div>
 
-              return (
-                <motion.div
-                  key={social.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{ duration: 0.38, delay: idx * 0.04 }}
-                >
-                  {isActive && social.url ? (
-                    <a
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group block h-full border border-crimson/60 bg-obsidian p-6 transition-colors hover:bg-graphite"
-                    >
-                      {content}
-                    </a>
-                  ) : (
-                    <div className="block h-full border border-dashed border-white/15 bg-obsidian/60 p-6">
-                      {content}
-                    </div>
-                  )}
-                </motion.div>
-              );
-            })}
-          </div>
+              <span className="inline-flex shrink-0 items-center gap-2 border border-white/30 bg-white px-7 py-3.5 font-heading text-xs font-semibold uppercase tracking-[0.2em] text-obsidian transition-colors group-hover:border-crimson group-hover:bg-crimson group-hover:text-white">
+                Follow On Instagram
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </motion.a>
+          )}
         </div>
       </section>
 
-      {/* SECTION 10 — FOOTER */}
+      {/* FOOTER */}
       <footer className="relative overflow-hidden bg-obsidian border-t border-white/15 pt-16 sm:pt-24 pb-12">
         <div className="kein-matrix-dark pointer-events-none absolute inset-x-0 top-0 h-16 opacity-25" aria-hidden="true" />
 

@@ -5,7 +5,6 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { GenresSection } from './components/GenresSection';
-import { PortfolioSection } from './components/PortfolioSection';
 import { MixesSection } from './components/MixesSection';
 import { ServicesSection } from './components/ServicesSection';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -46,8 +45,6 @@ export default function App() {
         <AboutSection onBook={() => scrollToId('#booking')} />
 
         <GenresSection onOpenFeaturedRemix={() => scrollToId('#mixes')} />
-
-        <PortfolioSection />
 
         <MixesSection />
 

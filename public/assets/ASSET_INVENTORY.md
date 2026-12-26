@@ -25,7 +25,8 @@ All images are delivered in two sizes: full desktop (`1600px` max side or `1846p
 | `Artist Pictures/_DSC0442.jpg` | 4288×2848 (EXIF 1) | `artist/dj-kein-headphones-forward.jpg` & `-md.jpg` | 1600×1063 / 900×598 | 133.1 KB / 43.8 KB | Optimized | **Selected Works (Gear & Prep)**, Mix Cover, Services |
 | `Artist Pictures/_DSC0440.jpg` | 4288×2848 (EXIF 1) | `artist/dj-kein-headphones-prep.jpg` & `-md.jpg` | 1600×1063 / 900×598 | 113.7 KB / 40.2 KB | Optimized | **Selected Works (Gear & Prep)**, About Accent Strip |
 | `Artist Pictures/_DSC0429.jpg` | 4288×2848 (EXIF 1) | `artist/dj-kein-portrait-shades-adjust.jpg` & `-md.jpg` | 1600×1063 / 900×598 | 224.9 KB / 80.7 KB | Optimized | **Performance Experience**, Selected Works (Artist Portraits), Mix Cover |
-| `Artist Pictures/_DSC0431.jpg` | 4288×2848 (EXIF 1) | `artist/dj-kein-portrait-profile.jpg` & `-md.jpg` | 1600×1063 / 900×598 | 192.8 KB / 70.5 KB | Optimized | **Selected Works (Artist Portraits)**, Mix Cover, Contact / Social Backdrop |
+| `Artist Pictures/_DSC0431.jpg` | 4288×2848 (EXIF 1) | `artist/dj-kein-portrait-profile.jpg` & `-md.jpg` | 1600×1063 / 900×598 | 192.8 KB / 70.5 KB | Optimized | Selected Works (removed), Services, Contact |
+| User-supplied studio edit (`media_1798274262147_32707b1b.jpg`) | 2000×1500 (4:3) | `artist/dj-kein-studio-traktor-remix.jpg` & `-md.jpg` | 1600×1200 / 900×675 | 204.3 KB / 66.8 KB | Optimized | **Featured Remix (`#mixes`)** — Pop × Kollywood Remix card |
 
 ## 3. Color Palette Extraction Note
 
