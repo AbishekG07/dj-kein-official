@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-obsidian: #050506;
+    --bg-charcoal: #0d0d10;
+    --bg-chalk: #f6f5f2;
+    --accent-crimson: #ff1f2d;
+    --accent-ruby: #b80f1e;
+  }
+
+  html {
+    background-color: #050506;
+    color: #ffffff;
+    font-family: 'Inter', 'Manrope', sans-serif;
+    overflow-x: clip;
+    scrollbar-color: #2a2a32 #050506;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050506;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2b2b34;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff1f2d;
+  }
+
+  body {
+    background-color: #050506;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #ff1f2d;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff1f2d;
+    outline-offset: 3px;
+  }
+}
+
+/* Signature outlined monumental typography inspired by stage graphics */
+.text-stroke-white {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.38);
+}
+
+.text-stroke-white-strong {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.72);
+}
+
+.text-stroke-crimson {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 31, 45, 0.75);
+}
+
+.text-stroke-black {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(5, 5, 6, 0.28);
+}
+
+/* Subtle film grain overlay for dark cinematic depth */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* Signature geometric notch/crosshair dot matrix inspired by the official KEIN logo cuts */
+.kein-matrix-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 11l1.6 3.4L21 16l-3.4 1.6L16 21l-1.6-3.4L11 16l3.4-1.6z' fill='rgba(255,255,255,0.16)'/%3E%3C/svg%3E");
+  background-size: 32px 32px;
+}
+
+.kein-matrix-crimson {
+  background-image: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 10.5l1.7 3.8L21.5 16l-3.8 1.7L16 21.5l-1.7-3.8L10.5 16l3.8-1.7z' fill='rgba(255,31,45,0.42)'/%3E%3C/svg%3E");
+  background-size: 32px 32px;
+}
+
+.kein-matrix-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 11l1.5 3.5L21 16l-3.5 1.5L16 21l-1.5-3.5L11 16l3.5-1.5z' fill='rgba(5,5,6,0.11)'/%3E%3C/svg%3E");
+  background-size: 32px 32px;
+}
+
+/* Seamless editorial color-grading for supplied artist photos */
+.grade-obsidian {
+  filter: grayscale(100%) contrast(1.18) brightness(0.86);
+}
+
+.grade-crimson-noir {
+  filter: grayscale(100%) contrast(1.22) brightness(0.82);
+}
+
+.grade-cinematic-warm {
+  filter: contrast(1.08) saturate(0.82) brightness(0.92);
+}
+
+/* Marquee keyframes */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Audio equalizer bars */
+@keyframes eq-pulse {
+  0%, 100% {
+    transform: scaleY(0.22);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-pulse 0.75s ease-in-out infinite;
+}
+
+/* Range input clean minimalist styling */
+input[type='range'].kein-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].kein-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 0px;
+}
+
+input[type='range'].kein-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 0px;
+  background: #ff1f2d;
+  margin-top: -4px;
+  border: 1px solid #ffffff;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].kein-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+input[type='range'].kein-slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 0px;
+  background: #ff1f2d;
+  border: 1px solid #ffffff;
+}
+
+/* Hero radial stage vignette */
+.hero-photo-mask {
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 52%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 52%, transparent 98%);
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .eq-bar {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
