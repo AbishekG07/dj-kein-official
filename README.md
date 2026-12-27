@@ -83,8 +83,9 @@ VITE_WHATSAPP_NUMBER=918608849801
 4. **Connect Social Profiles**
    - Update `url` and set `status: 'active'` inside `siteConfig.socials` in `src/data/siteConfig.ts`.
 
-## Deployment
+## Live Website & Deployment
 
-Deploy `dist/` to any static/edge host:
-- **Vercel / Netlify**: Framework preset `Vite`, build command `npm run build`, output directory `dist`. Add `VITE_BOOKING_ENDPOINT` or `VITE_WEB3FORMS_KEY` in the dashboard Environment Variables.
-- **Cloudflare Pages**: Build command `npm run build`, output directory `dist`.
+- **Live URL (GitHub Pages):** https://abishekg07.github.io/dj-kein-official/
+- **Auto-Deploy:** [.github/workflows/deploy.yml](.github/workflows/deploy.yml) automatically builds and deploys every push to `main` via GitHub Actions.
+- **Live Booking Email Delivery:** Enabled via **Web3Forms** using the `VITE_WEB3FORMS_KEY` repository secret (`Settings → Secrets and variables → Actions`).
+- **Alternative Hosts (Vercel / Netlify / Cloudflare Pages):** Build command `npm run build`, output directory `dist`. Add `VITE_BOOKING_ENDPOINT` or `VITE_WEB3FORMS_KEY` in the dashboard Environment Variables.

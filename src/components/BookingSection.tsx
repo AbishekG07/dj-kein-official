@@ -141,6 +141,11 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ preselectedEvent
         throw new Error(`HTTP ${res.status}`);
       }
 
+      const data = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+      if (data && data.success === false) {
+        throw new Error(data.message || 'Submission rejected');
+      }
+
       setStatus('success');
       setFeedback(
         'Booking enquiry sent successfully. DJ KEIN will review your event date and get back to you shortly.',
