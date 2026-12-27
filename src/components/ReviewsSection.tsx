@@ -4,8 +4,6 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Eye,
-  EyeOff,
   LayoutGrid,
   Star,
 } from 'lucide-react';
@@ -13,7 +11,6 @@ import {
   getEligibleReviews,
   googleReviewsConfig,
   publishedReviews,
-  samplePreviewReviews,
 } from '../data/reviews';
 import { ReviewCard } from './ReviewCard';
 import { MagneticButton } from './MagneticButton';
@@ -27,24 +24,12 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ onBook }) => {
     () => getEligibleReviews(publishedReviews, { allowSamplePreview: false }),
     [],
   );
-  const sampleReviews = useMemo(
-    () => getEligibleReviews(samplePreviewReviews, { allowSamplePreview: true }),
-    [],
-  );
 
-  const hasVerifiedReviews = verifiedReviews.length > 0;
-  const [showSamplePreview, setShowSamplePreview] = useState(false);
   const [showAllGrid, setShowAllGrid] = useState(false);
   const [paused, setPaused] = useState(false);
   const [pageIndex, setPageIndex] = useState(0);
   const [perView, setPerView] = useState(3);
   const touchStartX = useRef<number | null>(null);
-
-  const activeReviews = hasVerifiedReviews
-    ? verifiedReviews
-    : showSamplePreview
-      ? sampleReviews
-      : [];
 
   // Responsive cards per slide: 1 mobile, 2 tablet, 3 desktop
   useEffect(() => {
@@ -59,7 +44,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ onBook }) => {
     return () => window.removeEventListener('resize', update);
   }, []);
 
-  const totalPages = Math.max(1, Math.ceil(activeReviews.length / perView));
+  const totalPages = Math.max(1, Math.ceil(verifiedReviews.length / perView));
 
   useEffect(() => {
     setPageIndex((prev) => (prev >= totalPages ? 0 : prev));
@@ -75,13 +60,13 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ onBook }) => {
 
   // Comfortable auto-rotation that pauses on interaction, reduced motion, or single page
   useEffect(() => {
-    if (paused || showAllGrid || totalPages <= 1 || activeReviews.length === 0) return;
+    if (paused || showAllGrid || totalPages <= 1 || verifiedReviews.length === 0) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(goNext, 5600);
     return () => window.clearInterval(timer);
-  }, [paused, showAllGrid, totalPages, activeReviews.length, goNext]);
+  }, [paused, showAllGrid, totalPages, verifiedReviews.length, goNext]);
 
-  const visibleSlice = activeReviews.slice(pageIndex * perView, pageIndex * perView + perView);
+  const visibleSlice = verifiedReviews.slice(pageIndex * perView, pageIndex * perView + perView);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     touchStartX.current = e.touches[0].clientX;
@@ -124,8 +109,8 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ onBook }) => {
       />
 
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Section Header + Compact Trust Indicator */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-white/15">
+        {/* Clean Editorial Header */}
+        <div className="pb-12 border-b border-white/15">
           <div className="max-w-3xl">
             <p className="flex items-center gap-3 font-heading text-xs font-semibold uppercase tracking-[0.26em] text-crimson">
               <span className="h-[1px] w-8 bg-crimson" aria-hidden="true" />
@@ -142,61 +127,10 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ onBook }) => {
               Every event has a story. Every dance floor has a memory. Here&apos;s what people have to say about their experience with DJ KEIN.
             </p>
           </div>
-
-          {/* Trust Indicator — NEVER invents rating or count */}
-          <div className="flex flex-col items-start lg:items-end gap-4 shrink-0">
-            <a
-              href={googleReviewsConfig.profileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3.5 border border-white/20 bg-charcoal px-5 py-3.5 transition-colors hover:border-crimson"
-            >
-              <div className="flex items-center gap-0.5 text-crimson" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                ))}
-              </div>
-              <span className="h-4 w-[1px] bg-white/15" aria-hidden="true" />
-              <div className="text-left">
-                <p className="font-heading text-[10px] font-bold uppercase tracking-[0.22em] text-white group-hover:text-crimson transition-colors">
-                  5-Star Experiences
-                </p>
-                <p className="text-[10px] font-heading uppercase tracking-[0.16em] text-white/50">
-                  {googleReviewsConfig.overallRating !== null && googleReviewsConfig.totalReviewCount !== null
-                    ? `${googleReviewsConfig.overallRating.toFixed(1)} · ${googleReviewsConfig.totalReviewCount} Google Reviews`
-                    : 'Verified on Google Business Profile'}
-                </p>
-              </div>
-              <ArrowUpRight className="h-4 w-4 text-white/45 group-hover:text-crimson transition-colors" />
-            </a>
-
-            {!hasVerifiedReviews && (
-              <button
-                type="button"
-                onClick={() => {
-                  setShowSamplePreview((v) => !v);
-                  setPageIndex(0);
-                }}
-                className="inline-flex items-center gap-2 font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-white/55 transition-colors hover:text-crimson"
-              >
-                {showSamplePreview ? (
-                  <>
-                    <EyeOff className="h-3.5 w-3.5 text-crimson" />
-                    Hide Sample Carousel Preview
-                  </>
-                ) : (
-                  <>
-                    <Eye className="h-3.5 w-3.5 text-crimson" />
-                    Preview Carousel Layout
-                  </>
-                )}
-              </button>
-            )}
-          </div>
         </div>
 
-        {/* Review Carousel / Grid OR Honest Verified-Profile Card */}
-        {activeReviews.length > 0 ? (
+        {/* Review Carousel / Grid OR Clean Google Profile Card */}
+        {verifiedReviews.length > 0 ? (
           <div
             className="mt-10"
             onMouseEnter={() => setPaused(true)}
@@ -209,20 +143,9 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ onBook }) => {
             aria-roledescription="carousel"
             aria-label="5-star Google customer reviews"
           >
-            {!hasVerifiedReviews && showSamplePreview && (
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border border-dashed border-crimson/50 bg-crimson/5 px-5 py-3 text-xs text-white/75">
-                <p>
-                  <span className="font-heading font-semibold uppercase tracking-[0.18em] text-crimson mr-2">
-                    Sample Preview Mode
-                  </span>
-                  These cards demonstrate the layout and interactions. Only genuine, verified 5-star Google reviews appear on the published site.
-                </p>
-              </div>
-            )}
-
             {showAllGrid ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {activeReviews.map((rev) => (
+                {verifiedReviews.map((rev) => (
                   <ReviewCard key={rev.id} review={rev} fallbackUrl={googleReviewsConfig.profileUrl} />
                 ))}
               </div>
@@ -230,7 +153,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ onBook }) => {
               <div onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
                 <AnimatePresence mode="wait">
                   <motion.div
-                    key={`${showSamplePreview ? 'sample' : 'verified'}-${pageIndex}-${perView}`}
+                    key={`${pageIndex}-${perView}`}
                     initial={{ opacity: 0, x: 24 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -24 }}
@@ -304,14 +227,14 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ onBook }) => {
                   </>
                 )}
 
-                {activeReviews.length > perView && (
+                {verifiedReviews.length > perView && (
                   <button
                     type="button"
                     onClick={() => setShowAllGrid((v) => !v)}
                     className="inline-flex items-center gap-2 font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60 transition-colors hover:text-crimson"
                   >
                     <LayoutGrid className="h-3.5 w-3.5 text-crimson" />
-                    {showAllGrid ? 'Carousel View' : `Load All (${activeReviews.length})`}
+                    {showAllGrid ? 'Carousel View' : `Load All (${verifiedReviews.length})`}
                   </button>
                 )}
               </div>
@@ -328,7 +251,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ onBook }) => {
             </div>
           </div>
         ) : (
-          /* Honest state when no verified reviews are imported yet — zero fake reviews displayed */
+          /* Clean state when no verified reviews are imported yet */
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
