@@ -51,23 +51,18 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               transition={{ duration: 0.45, delay: (idx % 3) * 0.05 }}
               className="group flex flex-col justify-between overflow-hidden border border-white/15 bg-charcoal transition-colors duration-300 hover:border-crimson/60"
             >
-              {/* Artist visual banner (authentic DJ KEIN photo graded dark — zero fake stock event photos) */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-obsidian">
+              {/* Service Event Image */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-obsidian">
                 <img
                   src={service.image}
-                  srcSet={`${service.imageMobile} 900w, ${service.image} 1600w`}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  alt={`DJ KEIN — ${service.title}`}
+                  alt={service.title}
                   loading="lazy"
                   style={{ objectPosition: service.imagePosition || 'center' }}
-                  className="h-full w-full object-cover grade-obsidian transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                  className="h-full w-full object-cover brightness-[0.86] contrast-[1.06] transition-transform duration-700 group-hover:scale-105 group-hover:brightness-100"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-obsidian/35 to-transparent" />
-                <span className="absolute left-5 top-4 font-display text-3xl text-white/85">
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-obsidian/20 to-transparent" />
+                <span className="absolute left-5 top-4 font-display text-3xl text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
                   {service.index}
-                </span>
-                <span className="absolute right-4 top-4 border border-white/25 bg-obsidian/70 px-2.5 py-1 font-heading text-[9px] uppercase tracking-[0.2em] text-crimson">
-                  Artist Visual
                 </span>
               </div>
 

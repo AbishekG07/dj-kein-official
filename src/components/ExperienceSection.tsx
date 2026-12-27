@@ -38,7 +38,7 @@ export const ExperienceSection: React.FC = () => {
     <section
       id="experience"
       ref={sectionRef}
-      className="relative overflow-hidden bg-charcoal py-24 sm:py-32 lg:py-40 border-t border-white/10"
+      className="relative overflow-hidden bg-charcoal py-24 sm:py-32 lg:py-36 border-t border-white/10"
     >
       {/* Monumental parallax background typography */}
       <div
@@ -46,15 +46,17 @@ export const ExperienceSection: React.FC = () => {
         aria-hidden="true"
         className="pointer-events-none absolute top-14 inset-x-0 flex justify-center whitespace-nowrap select-none overflow-hidden"
       >
-        <span className="font-display text-stroke-white text-[18vw] leading-none tracking-[0.04em] opacity-30">
+        <span className="font-display text-stroke-white text-[18vw] leading-none tracking-[0.04em] opacity-25">
           READ THE CROWD · OWN THE NIGHT
         </span>
       </div>
 
+      <div className="kein-matrix-dark pointer-events-none absolute right-0 bottom-0 h-56 w-72 opacity-20" aria-hidden="true" />
+
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          {/* Left: Heading & Layered Photo Composition */}
-          <div className="lg:col-span-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left: Clean Editorial Typography (no images) */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
             <p className="flex items-center gap-3 font-heading text-xs font-semibold uppercase tracking-[0.26em] text-crimson">
               <span className="h-[1px] w-8 bg-crimson" aria-hidden="true" />
               05 — Live Performance Philosophy
@@ -66,55 +68,11 @@ export const ExperienceSection: React.FC = () => {
             <p className="mt-6 max-w-lg text-sm sm:text-base leading-relaxed text-white/68">
               Great DJing isn&apos;t a static playlist — it is live conversation. DJ KEIN reads tension, nostalgia, and tempo in real time, turning diverse crowds into one unified dance floor.
             </p>
-
-            {/* Layered real artist photo composition */}
-            <div className="mt-10 grid grid-cols-12 gap-4 items-end">
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.48 }}
-                className="col-span-7 overflow-hidden border border-white/15 bg-obsidian"
-              >
-                <img
-                  src="/assets/events/dj-kein-controller-outdoor-action.jpg"
-                  srcSet="/assets/events/dj-kein-controller-outdoor-action-md.jpg 598w, /assets/events/dj-kein-controller-outdoor-action.jpg 1063w"
-                  sizes="(max-width: 1024px) 58vw, 28vw"
-                  alt="DJ KEIN holding portable DJ controller rig"
-                  loading="lazy"
-                  className="aspect-[3/4] w-full object-cover object-[50%_20%] grade-obsidian"
-                />
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.5, delay: 0.08 }}
-                className="col-span-5 flex flex-col gap-4"
-              >
-                <div className="overflow-hidden border border-crimson/50 bg-obsidian">
-                  <img
-                    src="/assets/hero/dj-kein-live-neon-booth-md.jpg"
-                    alt="DJ KEIN Pioneer DJ neon booth"
-                    loading="lazy"
-                    className="aspect-square w-full object-cover object-[50%_32%]"
-                  />
-                </div>
-                <div className="overflow-hidden border border-white/15 bg-obsidian">
-                  <img
-                    src="/assets/artist/dj-kein-portrait-shades-adjust-md.jpg"
-                    alt="DJ KEIN portrait adjusting sunglasses"
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover object-[50%_18%] grade-obsidian"
-                  />
-                </div>
-              </motion.div>
-            </div>
+            <div className="mt-8 h-[2px] w-20 bg-crimson" aria-hidden="true" />
           </div>
 
           {/* Right: Five Performance Pillars */}
-          <div className="lg:col-span-6 lg:pt-20">
+          <div className="lg:col-span-7">
             <div className="divide-y divide-white/15 border-y border-white/15">
               {performanceStrengths.map((item, idx) => (
                 <motion.div
@@ -123,16 +81,16 @@ export const ExperienceSection: React.FC = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.05 }}
                   transition={{ duration: 0.4, delay: idx * 0.04 }}
-                  className="group py-7 flex gap-6 items-start"
+                  className="group py-7 sm:py-8 flex gap-6 sm:gap-8 items-start"
                 >
-                  <span className="font-display text-4xl leading-none text-crimson pt-1">
+                  <span className="font-display text-4xl sm:text-5xl leading-none text-crimson pt-1">
                     {item.code}
                   </span>
                   <div>
-                    <h3 className="font-display text-3xl sm:text-4xl tracking-[0.02em] text-white transition-colors group-hover:text-crimson">
+                    <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-[0.02em] text-white transition-colors group-hover:text-crimson">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/65">
+                    <p className="mt-2 max-w-xl text-sm sm:text-base leading-relaxed text-white/65">
                       {item.description}
                     </p>
                   </div>

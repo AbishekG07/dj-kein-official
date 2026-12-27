@@ -22,8 +22,8 @@ export const featuredRemixes: FeaturedRemix[] = [
     description:
       'DJ KEIN’s signature mashup style in action — blending crisp Pop vocal hooks with high-energy Kollywood rhythms for a fresh dance-floor flip.',
     postUrl: 'https://www.instagram.com/p/CPxeX-ijGjk/',
-    cover: '/assets/artist/dj-kein-studio-traktor-remix.jpg',
-    coverMobile: '/assets/artist/dj-kein-studio-traktor-remix-md.jpg',
+    cover: './assets/artist/dj-kein-studio-traktor-remix.jpg',
+    coverMobile: './assets/artist/dj-kein-studio-traktor-remix-md.jpg',
     coverPosition: 'center 18%',
   },
 ];

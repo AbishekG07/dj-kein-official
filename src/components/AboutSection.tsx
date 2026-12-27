@@ -69,8 +69,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onBook }) => {
             >
               <div ref={imageWrapRef} className="aspect-square w-full overflow-hidden">
                 <img
-                  src="/assets/hero/dj-kein-live-neon-booth.jpg"
-                  srcSet="/assets/hero/dj-kein-live-neon-booth-md.jpg 1080w, /assets/hero/dj-kein-live-neon-booth.jpg 1846w"
+                  src="./assets/hero/dj-kein-live-neon-booth.jpg"
+                  srcSet="./assets/hero/dj-kein-live-neon-booth-md.jpg 1080w, ./assets/hero/dj-kein-live-neon-booth.jpg 1846w"
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   alt="DJ KEIN performing on Pioneer DJ CDJ decks beneath a glowing red neon sign"
                   loading="lazy"

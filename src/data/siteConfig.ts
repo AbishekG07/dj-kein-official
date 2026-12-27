@@ -22,17 +22,17 @@ export const siteConfig = {
 
   // Official Logos (transparent PNGs preserved unmodified from Artist Logo/)
   logos: {
-    whiteOnTransparent: '/assets/logo/dj-kein-logo-white.png',
-    blackOnTransparent: '/assets/logo/dj-kein-logo-black.png',
-    whiteOnBlack: '/assets/logo/dj-kein-logo-on-black.png',
-    blackOnWhite: '/assets/logo/dj-kein-logo-on-white.png',
+    whiteOnTransparent: './assets/logo/dj-kein-logo-white.png',
+    blackOnTransparent: './assets/logo/dj-kein-logo-black.png',
+    whiteOnBlack: './assets/logo/dj-kein-logo-on-black.png',
+    blackOnWhite: './assets/logo/dj-kein-logo-on-white.png',
   },
 
   // Drop an authorized performance MP4 into public/assets/videos/ and set this path
-  // e.g. '/assets/videos/hero-loop.mp4' — Hero will auto-activate looping video playback.
+  // e.g. './assets/videos/hero-loop.mp4' — Hero will auto-activate looping video playback.
   heroVideoUrl: null as string | null,
-  heroPosterUrl: '/assets/hero/dj-kein-live-neon-booth.jpg',
-  heroPosterMobileUrl: '/assets/hero/dj-kein-live-neon-booth-md.jpg',
+  heroPosterUrl: './assets/hero/dj-kein-live-neon-booth.jpg',
+  heroPosterMobileUrl: './assets/hero/dj-kein-live-neon-booth-md.jpg',
 
   // Verified Contact Details (source: Details about Artist.txt)
   contact: {
@@ -65,13 +65,13 @@ export const siteConfig = {
   ] as SocialLinkItem[],
 
   navItems: [
-    { index: '01', label: 'About', href: '#about', preview: '/assets/hero/dj-kein-live-neon-booth-md.jpg' },
-    { index: '02', label: 'Sound', href: '#genres', preview: '/assets/artist/dj-kein-studio-headphones-front-md.jpg' },
-    { index: '03', label: 'Mixes', href: '#mixes', preview: '/assets/events/dj-kein-controller-outdoor-action-md.jpg' },
-    { index: '04', label: 'Services', href: '#services', preview: '/assets/artist/dj-kein-headphones-forward-md.jpg' },
-    { index: '05', label: 'Experience', href: '#experience', preview: '/assets/artist/dj-kein-portrait-shades-adjust-md.jpg' },
-    { index: '06', label: 'Book', href: '#booking', preview: '/assets/artist/dj-kein-portrait-profile-md.jpg' },
-    { index: '07', label: 'Social', href: '#social', preview: '/assets/artist/dj-kein-headphones-prep-md.jpg' },
+    { index: '01', label: 'About', href: '#about', preview: './assets/hero/dj-kein-live-neon-booth-md.jpg' },
+    { index: '02', label: 'Sound', href: '#genres', preview: './assets/artist/dj-kein-studio-headphones-front-md.jpg' },
+    { index: '03', label: 'Mixes', href: '#mixes', preview: './assets/events/dj-kein-controller-outdoor-action-md.jpg' },
+    { index: '04', label: 'Services', href: '#services', preview: './assets/artist/dj-kein-headphones-forward-md.jpg' },
+    { index: '05', label: 'Experience', href: '#experience', preview: './assets/artist/dj-kein-portrait-shades-adjust-md.jpg' },
+    { index: '06', label: 'Book', href: '#booking', preview: './assets/artist/dj-kein-portrait-profile-md.jpg' },
+    { index: '07', label: 'Social', href: '#social', preview: './assets/artist/dj-kein-headphones-prep-md.jpg' },
   ],
 };
 

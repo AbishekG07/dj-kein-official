@@ -28,6 +28,17 @@ All images are delivered in two sizes: full desktop (`1600px` max side or `1846p
 | `Artist Pictures/_DSC0431.jpg` | 4288×2848 (EXIF 1) | `artist/dj-kein-portrait-profile.jpg` & `-md.jpg` | 1600×1063 / 900×598 | 192.8 KB / 70.5 KB | Optimized | Selected Works (removed), Services, Contact |
 | User-supplied studio edit (`media_1798274262147_32707b1b.jpg`) | 2000×1500 (4:3) | `artist/dj-kein-studio-traktor-remix.jpg` & `-md.jpg` | 1600×1200 / 900×675 | 204.3 KB / 66.8 KB | Optimized | **Featured Remix (`#mixes`)** — Pop × Kollywood Remix card |
 
+### Services & Bookings Images (`Service & Bookings/` → `public/assets/services/`)
+
+| Source File | Web File | Format | Size | Service Card |
+|---|---|---|---|---|
+| `Service & Bookings/Wedding&Reception_Ref.avif` | `services/wedding-and-reception.avif` | AVIF | 21.2 KB | `01` Wedding & Reception |
+| `Service & Bookings/Sangeeth.jpg` | `services/sangeeth.jpg` | JPEG | 446.4 KB | `02` Sangeeth |
+| `Service & Bookings/Coorporate Events.avif` | `services/corporate-events.avif` | AVIF | 50.3 KB | `03` Corporate Events |
+| `Service & Bookings/Birthday Parties.jpg` | `services/birthday-parties.jpg` | JPEG | 662.5 KB | `04` Birthday Parties |
+| `Service & Bookings/Private Parties.jpg` | `services/private-parties.jpg` | JPEG | 82.3 KB | `05` Private Parties |
+| `Service & Bookings/Special Parties.webp` | `services/special-celebrations.webp` | WebP | 100.8 KB | `06` Special Celebrations |
+
 ## 3. Color Palette Extraction Note
 
 - The **official `KEIN` wordmark** is pure **monochrome black & white** (`#000000` / `#FFFFFF`), setting the stark editorial foundation (`#050506` obsidian black, `#F6F5F2` chalk white, `#FFFFFF` signal white).
