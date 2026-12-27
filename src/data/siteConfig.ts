@@ -70,8 +70,9 @@ export const siteConfig = {
     { index: '03', label: 'Mixes', href: '#mixes', preview: './assets/events/dj-kein-controller-outdoor-action-md.jpg' },
     { index: '04', label: 'Services', href: '#services', preview: './assets/artist/dj-kein-headphones-forward-md.jpg' },
     { index: '05', label: 'Experience', href: '#experience', preview: './assets/artist/dj-kein-portrait-shades-adjust-md.jpg' },
-    { index: '06', label: 'Book', href: '#booking', preview: './assets/artist/dj-kein-portrait-profile-md.jpg' },
-    { index: '07', label: 'Social', href: '#social', preview: './assets/artist/dj-kein-headphones-prep-md.jpg' },
+    { index: '06', label: 'Reviews', href: '#reviews', preview: './assets/hero/dj-kein-live-neon-booth-md.jpg' },
+    { index: '07', label: 'Book', href: '#booking', preview: './assets/artist/dj-kein-portrait-profile-md.jpg' },
+    { index: '08', label: 'Social', href: '#social', preview: './assets/artist/dj-kein-headphones-prep-md.jpg' },
   ],
 };
 

@@ -26,7 +26,7 @@ export const SocialAndFooter: React.FC<SocialAndFooterProps> = ({ onBook }) => {
             <div>
               <p className="flex items-center gap-3 font-heading text-xs font-semibold uppercase tracking-[0.26em] text-crimson">
                 <span className="h-[1px] w-8 bg-crimson" aria-hidden="true" />
-                07 — Social Channels
+                08 — Social Channels
               </p>
               <h2 className="mt-4 font-display text-6xl sm:text-7xl lg:text-[6rem] leading-[0.88] tracking-[0.02em] text-white">
                 FOLLOW

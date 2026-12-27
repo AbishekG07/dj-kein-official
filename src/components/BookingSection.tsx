@@ -193,7 +193,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ preselectedEvent
             <div>
               <p className="flex items-center gap-3 font-heading text-xs font-semibold uppercase tracking-[0.26em] text-crimson">
                 <span className="h-[1px] w-8 bg-crimson" aria-hidden="true" />
-                06 — Bookings &amp; Enquiries
+                07 — Bookings &amp; Enquiries
               </p>
               <h2 className="mt-4 font-display text-6xl sm:text-7xl lg:text-[5.75rem] leading-[0.88] tracking-[0.02em] text-white">
                 HAVE AN EVENT

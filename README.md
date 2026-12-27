@@ -31,6 +31,7 @@ src/
     portfolio.ts           Central media gallery & event archive categories
     mixes.ts               Featured Instagram Pop × Kollywood remix & future embed slots
     services.ts            6 booking services & form event type options
+    reviews.ts             Verified 5-star Google review entries & strict filter
 ```
 
 ## Quick Start
@@ -82,6 +83,10 @@ VITE_WHATSAPP_NUMBER=918608849801
    - Connect future SoundCloud, Mixcloud, Spotify, or YouTube embeds in the same file.
 4. **Connect Social Profiles**
    - Update `url` and set `status: 'active'` inside `siteConfig.socials` in `src/data/siteConfig.ts`.
+5. **Add Genuine 5-Star Google Business Reviews**
+   - Paste only genuine, verified 5-star reviews with exact original wording into `publishedReviews` in `src/data/reviews.ts` (`verificationStatus: 'verified'`, `isMeaningful: true`).
+   - Optionally fill `googleReviewsConfig.overallRating` and `totalReviewCount` **only** using verified values from your Google Business Profile.
+   - Do **not** put Google API keys in frontend code or `VITE_*` variables; if syncing automatically later, fetch via a server-side endpoint using the official Google Business Profile API.
 
 ## Live Website & Deployment
 

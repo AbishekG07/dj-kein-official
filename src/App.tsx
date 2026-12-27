@@ -8,6 +8,7 @@ import { GenresSection } from './components/GenresSection';
 import { MixesSection } from './components/MixesSection';
 import { ServicesSection } from './components/ServicesSection';
 import { ExperienceSection } from './components/ExperienceSection';
+import { ReviewsSection } from './components/ReviewsSection';
 import { BookingSection } from './components/BookingSection';
 import { SocialAndFooter } from './components/SocialAndFooter';
 
@@ -54,6 +55,8 @@ export default function App() {
         />
 
         <ExperienceSection />
+
+        <ReviewsSection onBook={() => scrollToId('#booking')} />
 
         <BookingSection preselectedEventType={preselectedEvent} />
 
